@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 2 - Table Rows and Columns</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('images/bg.pic.jpg') center center/cover no-repeat fixed;
+            min-height: 100vh;
+        }
+        
+        .activity-header {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #343a40;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+        
+        .ghibli-panel {
+            background: rgba(20, 30, 50, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .panel-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+        
+        .panel-header h2 {
+            font-size: 2.2rem;
+            margin: 0;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            font-weight: bold;
+        }
+        
+        .movie-layout {
+            display: grid;
+            grid-template-columns: 180px 180px 180px;
+            grid-template-rows: 240px 240px;
+            gap: 12px;
+            max-width: 580px;
+        }
+        
+        .movie-card {
+            background: #2a3a52;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(78, 188, 220, 0.6);
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .movie-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .movie-card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+        }
+        
+        .card-1 { grid-column: 1; grid-row: 1; }
+        .card-2 { grid-column: 2; grid-row: 1; }
+        .card-3 { grid-column: 3; grid-row: 1; }
+
+        .card-4 { grid-column: 1; grid-row: 2; }
+        .card-5 { grid-column: 2; grid-row: 2; }
+        .card-6 { grid-column: 3; grid-row: 2; }
+        
+        .bottom-section {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 372px 180px;
+            gap: 12px;
+        }
+        
+        .mini-grid-section {
+            background: rgba(20, 30, 50, 0.8);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 8px;
+            height: 240px;
+        }
+        
+        .mini-card {
+            background: #3a4a62;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .mini-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 15px rgba(78, 188, 220, 0.4);
+        }
+        
+        .mini-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .mini-card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+        }
+
+        .side-movies {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .side-card {
+            background: #2a3a52;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .side-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(78, 188, 220, 0.5);
+        }
+        
+        .side-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .side-card a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .movie-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 15px;
+                max-width: 300px;
+            }
+            
+            .card-1, .card-2, .card-3, .card-4, .card-5, .card-6 {
+                grid-column: 1;
+                height: 200px;
+            }
+            
+            .bottom-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .mini-grid {
+                grid-template-columns: repeat(2, 1fr);
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main-container">
+        <div class="ghibli-panel">
+            <div class="panel-header">
+                <h2>My Favorite Animes</h2>
+            </div>
+            
+            <div class="movie-layout">
+                <div class="movie-card card-1">
+                    <a href="https://hianime.to/watch/another-1330?ep=19330" target="_blank">
+                        <img src="images/another poster.jpg" alt="Another">
+                    </a>
+                </div>
+                
+                <div class="movie-card card-2">
+                    <a href="https://hianime.to/watch/black-clover-2404?ep=27377" target="_blank">
+                        <img src="images/blackclover.jpg" alt="Black Clover">
+                    </a>
+                </div>
+                
+                <div class="movie-card card-3">
+                    <a href="https://hianime.to/watch/blood-c-5394?ep=41470" target="_blank">
+                        <img src="images/Blood C.jpg" alt="Blood C">
+                    </a>
+                </div>
+
+                <div class="movie-card card-4">
+                    <a href="https://hianime.to/watch/plunderer-5815?ep=42652" target="_blank">
+                        <img src="images/plunderer.jpg" alt="Plunderer">
+                    </a>
+                </div>
+                
+                <div class="movie-card card-5">
+                    <a href="https://hianime.to/watch/code-geass-lelouch-of-the-rebellion-41?ep=1158" target="_blank">
+                        <img src="images/codegeass.jpg" alt="Code Geass">
+                    </a>
+                </div>
+
+                <div class="movie-card card-6">
+                    <a href="https://hianime.to/watch/that-time-i-got-reincarnated-as-a-slime-429?ep=9295" target="_blank">
+                        <img src="images/rimu.jpg" alt="That Time I Got Reincarnated as a Slime ">
+                    </a>
+                </div>
+            </div>
+
+            <div class="bottom-section">
+                <div class="mini-grid-section">
+                    <div class="mini-grid">
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/kamisama-kiss-480?ep=9931" target="_blank">
+                                <img src="images/kamisamakiss.jpg" alt="Kamisama Kiss">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/demon-slayer-kimetsu-no-yaiba-47?ep=1279" target="_blank">
+                                <img src="images/demonslayer.jpg" alt="Demon Slayer">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/tokyo-ghoul-790?ep=13547" target="_blank">
+                                <img src="images/Tokyo Ghoul.jpg" alt="Tokyo Ghoul">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/dororo-324?ep=7206" target="_blank">
+                                <img src="images/dororo.jpg" alt="dororo">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/the-junji-ito-collection-7363?ep=45993" target="_blank">
+                                <img src="images/junjiito.jpg" alt="Junji Ito Collection">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/violet-evergarden-59?ep=1451" target="_blank">
+                                <img src="images/Violet Evergarden.jpg" alt="Violet Evergarden">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/plastic-memories-605?ep=11669" target="_blank">
+                                <img src="images/Plastic Memories.jpg" alt="Plastic Memories">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/mushoku-tensei-jobless-reincarnation-15820?ep=51229" target="_blank">
+                                <img src="images/Mushoku tensei.jpg" alt="Mushoku Tensei: Jobless Reincarnation">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/dark-gathering-18482?ep=103011" target="_blank">
+                                <img src="images/darkgathering.jpg" alt="Dark Gathering">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/fruits-basket-1st-season-273?ep=5508" target="_blank">
+                                <img src="images/fruitsbasket.jpg" alt="Ponyo">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href = "https://hianime.to/watch/attack-on-titan-112?ep=3303" target="_blank">
+                                <img src="images/aot.jpg" alt="Attack on Titan">
+                            </a>
+                        </div>
+                        <div class="mini-card">
+                            <a href="https://hianime.to/watch/jujutsu-kaisen-2nd-season-18413?ep=102662" target="_blank">
+                                <img src="images/Jujutsu Kaisen Season 2.jpg" alt="When Marnie Was There">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="side-movies">
+                    <div class="side-card">
+                        <a href="https://hianime.to/watch/anohana-the-flower-we-saw-that-day-115?ep=3451" target="_blank">
+                            <img src="images/anohana.jpg" alt="Anohana: The Flower We Saw That Day">
+                        </a>
+                    </div>
+                    <div class="side-card">
+                        <a href="https://hianime.to/watch/assassination-classroom-second-season-79?ep=1651" target="_blank">
+                            <img src="images/assassinationclassroom.jpg" alt="Assassination Classroom">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
